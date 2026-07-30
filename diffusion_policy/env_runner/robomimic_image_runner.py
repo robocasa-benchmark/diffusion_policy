@@ -336,7 +336,7 @@ class RobomimicImageRunner(BaseImageRunner):
             # visualize sim
             video_path = all_video_paths[i]
             if video_path is not None:
-                sim_video = wandb.Video(video_path)
+                sim_video = wandb.Video(video_path, format="mp4")
                 log_data[prefix+f'sim_video_{seed}'] = sim_video
         env_name = self.env_kwargs["env_name"]
         log_data[f'success_rate/{env_name}'] = success_rate
